@@ -1197,3 +1197,15 @@ footer {
     padding: 2.2rem 1.4rem calc(2.2rem + env(safe-area-inset-bottom));
   }
 }
+
+/* ── 404 ── */
+
+.not-found-alt {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.not-found-alt a {
+  color: var(--text);
+}

@@ -53,3 +53,10 @@ other = "Next"
 
 [past_shows]
 other = "Past shows"
+
+[not_found_title]
+other = "Page not found"
+[not_found_text]
+other = "The page you were looking for doesn't exist, or doesn't anymore."
+[back_home]
+other = "Back to the home page"

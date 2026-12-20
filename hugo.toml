@@ -2,6 +2,9 @@ baseURL = 'https://hellspite.com/'
 title   = 'Hellspite'
 defaultContentLanguage        = 'it'
 defaultContentLanguageInSubdir = false
+# deve stare prima di qualunque [sezione]: dopo [params] finirebbe dentro params e
+# Hugo continuerebbe a generare /tags/ e /categories/ (vuote) anche nella sitemap
+disableKinds = ["taxonomy", "term"]
 
 [languages]
   [languages.it]
@@ -28,7 +31,6 @@ defaultContentLanguageInSubdir = false
   email     = "hellspite@hellspite.com"
   instagram = "https://www.instagram.com/hellspite"
 
-disableKinds = ["taxonomy", "term"]
 
 [markup]
   [markup.goldmark]

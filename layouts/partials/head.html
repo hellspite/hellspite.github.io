@@ -7,13 +7,26 @@
 {{ if not .IsHome }}{{ $title = printf "%s — %s" .Title site.Title }}{{ end }}
 {{ $desc := site.Params.tagline }}
 {{ with .Description }}{{ $desc = . }}{{ end }}
-{{ $ogImage := absURL "img/hero.jpg" }}
-{{ with .Params.image }}{{ $ogImage = absURL . }}{{ end }}
+{{/* l'hero vive in assets/ e viene pubblicata solo in WebP: per le anteprime
+     social serve un file vero, in JPG e nel formato 1200x630 (ritaglio a destra
+     per tenere l'adesivo col nome) */}}
+{{ $ogImage := "" }}
+{{ $ogW := 0 }}{{ $ogH := 0 }}
+{{ with resources.Get "img/hero.jpg" }}
+  {{ with .Fill "1200x630 Right jpg q85" }}
+    {{ $ogImage = .Permalink }}{{ $ogW = .Width }}{{ $ogH = .Height }}
+  {{ end }}
+{{ end }}
+{{ with .Params.image }}{{ $ogImage = absURL . }}{{ $ogW = 0 }}{{ $ogH = 0 }}{{ end }}
 {{ $ogLocale := replace site.Language.LanguageCode "-" "_" }}
 
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
+{{ if eq .Kind "404" }}
+<meta name="robots" content="noindex">
+{{ else }}
 <link rel="canonical" href="{{ .Permalink }}">
+{{ end }}
 
 {{/* versioni tradotte, per i motori di ricerca */}}
 {{ $all := .AllTranslations }}
@@ -47,6 +60,11 @@
 <meta property="og:title"       content="{{ $title }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:image"       content="{{ $ogImage }}">
+{{ if $ogW }}
+<meta property="og:image:width"  content="{{ $ogW }}">
+<meta property="og:image:height" content="{{ $ogH }}">
+{{ end }}
+<meta property="og:image:alt"   content="{{ site.Title }}">
 <meta property="og:locale"      content="{{ $ogLocale }}">
 <meta property="og:site_name"   content="{{ site.Title }}">
 
