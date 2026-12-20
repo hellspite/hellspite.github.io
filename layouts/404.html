@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{/* GitHub Pages serve solo /404.html (quella italiana) per qualunque indirizzo
+     sbagliato, anche sotto /en/: per questo la pagina italiana ha anche una
+     riga in inglese */}}
+<div class="page-container">
+  <header class="page-header">
+    <h1 class="page-title">404</h1>
+  </header>
+  <p class="news-full-title">{{ i18n "not_found_title" }}</p>
+  <p class="news-full-excerpt">{{ i18n "not_found_text" }}</p>
+  <p class="news-more"><a href="{{ "/" | relLangURL }}">{{ i18n "back_home" }} &rarr;</a></p>
+  {{ if ne site.Language.Lang "en" }}
+  <div lang="en" class="not-found-alt">
+    <p class="news-full-excerpt">Page not found. <a href="{{ "/en/" | relURL }}">Go to the English home page &rarr;</a></p>
+  </div>
+  {{ end }}
+</div>
+{{ end }}

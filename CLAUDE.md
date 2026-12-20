@@ -43,6 +43,8 @@ Questo file serve da memoria tra una sessione e l'altra: cosa c'è, come funzion
 
 - **dic 2026** — News "Ospite di Mike Orange a “Un disco alla volta”" (puntata #42 del podcast, video YouTube `SBTD0V8vGAI` incorporato con lo shortcode `{{< youtube >}}` di Hugo), IT + EN.
 
+- **dic 2026** — Revisione generale del sito (elenco di proposte, vedi "Da fare"). Sistemati subito: anteprima social (`og:image` puntava a `/img/hero.jpg`, che non esiste perché l'hero sta in `assets/` ed esce solo in WebP → ora Hugo genera un JPG 1200×630 ritagliato a destra); pagina 404 (`layouts/404.html`, GitHub Pages usa solo `/404.html`, quella IT, che ha anche una riga in inglese); `disableKinds` era finito sotto `[params]` in `hugo.toml` e quindi non funzionava → sitemap e feed di `/tags/` e `/categories/` vuoti.
+
 ## Da fare / idee aperte
 
 - [ ] **Link Spotify e Deezer**: in `hugo.toml` sono vuoti (`spotify = ""`, `deezer = ""`), quindi i pulsanti non compaiono.
@@ -51,3 +53,17 @@ Questo file serve da memoria tra una sessione e l'altra: cosa c'è, come funzion
 - [ ] **Foto Instagram vecchie**: il workflow scarica le nuove immagini ma non cancella quelle che escono dagli ultimi 9 → `assets/img/instagram/` cresce nel tempo.
 
 <!-- Aggiungi qui sotto nuovi obiettivi man mano che emergono -->
+
+### Proposte della revisione di dic 2026 (da valutare con Emiliano)
+- [ ] **Bio / "Chi sono"**: il sito non dice chi è Hellspite né che musica fa. Sezione breve IT + EN (testo da Emiliano).
+- [ ] **News in home più corte**: ora si vedono per intero (il video del podcast spinge giù tutto). Titolo, data, due righe e link.
+- [ ] **Live vuota in alto**: quando non ci sono date, spostare la sezione più in basso o mostrare solo l'archivio.
+- [ ] **Contatti**: aggiungere icone Bandcamp e YouTube e una riga "per booking scrivi a…".
+- [ ] **Titoli dei video**: in `data/videos.yaml` solo ID → riquadri tutti uguali e aria-label ripetuto. Aggiungere un campo titolo.
+- [ ] **Contrasto e dimensioni**: `--muted` #6b6560 su #0d0d0d fa 3,4:1 (minimo 4,5:1) ed etichette fino a ~11px. Schiarire un po' e ingrandire.
+- [ ] **Alt delle foto**: usare la didascalia Instagram (il workflow può scaricare il campo `caption`).
+- [ ] **Font in locale**: EB Garamond da Google Fonts → ospitarlo nel sito (GDPR + velocità).
+- [ ] **YouTube senza cookie**: `[privacy.youtube] privacyEnhanced = true` per lo shortcode; in più, eventualmente, un "clicca per caricare".
+- [ ] **Dati strutturati**: JSON-LD `MusicGroup` in home ed `Event` per ogni data live.
+- [ ] **Immagine hero piccola**: `hero.jpg` è 850×315; l'anteprima social 1200×630 è ingrandita. Se esiste un originale più grande, sostituirla.
+

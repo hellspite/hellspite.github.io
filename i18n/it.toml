@@ -53,3 +53,10 @@ other = "Successiva"
 
 [past_shows]
 other = "Date passate"
+
+[not_found_title]
+other = "Pagina non trovata"
+[not_found_text]
+other = "L'indirizzo che cercavi non esiste, o non esiste più."
+[back_home]
+other = "Torna alla home"
