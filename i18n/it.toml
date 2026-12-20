@@ -60,3 +60,10 @@ other = "Pagina non trovata"
 other = "L'indirizzo che cercavi non esiste, o non esiste più."
 [back_home]
 other = "Torna alla home"
+
+[read_more]
+other = "Leggi tutto"
+[booking]
+other = "Per concerti e booking:"
+[play_video]
+other = "Guarda il video"

@@ -1,7 +1,49 @@
+/* ── FONT ──
+   EB Garamond (SIL Open Font License), ospitato qui invece che da Google Fonts:
+   niente richieste a Google (GDPR) e una connessione in meno. Font variabile:
+   lo stesso file copre 400 e 500. Solo i sottoinsiemi latin e latin-ext. */
+
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/eb-garamond-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/eb-garamond-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('../fonts/eb-garamond-normal-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('../fonts/eb-garamond-normal-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+
 :root {
   --bg:     #0d0d0d;
   --text:   #e0dbd4;
-  --muted:  #6b6560;
+  --muted:  #8a837c;  /* 5,2:1 sul fondo: prima #6b6560 era 3,4:1, sotto il minimo di 4,5:1 */
   --accent: #c4a882;
   --border: #1c1c1c;
   --max-w:  720px;
@@ -96,7 +138,7 @@ img {
 
 .nav-links a {
   position: relative;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--muted);
@@ -136,7 +178,7 @@ img {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -236,7 +278,7 @@ img {
 }
 
 .section-title {
-  font-size: 0.6rem;
+  font-size: 0.68rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--muted);
@@ -311,7 +353,7 @@ img {
 }
 
 .hero-next-label {
-  font-size: 0.55rem;
+  font-size: 0.65rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--muted);
@@ -335,7 +377,7 @@ img {
   transform: translateX(-50%);
   color: var(--muted);
   text-decoration: none;
-  font-size: 0.55rem;
+  font-size: 0.65rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   display: flex;
@@ -436,12 +478,30 @@ img {
 }
 
 .video-card {
+  display: block;
+  text-decoration: none;
+}
+
+.video-thumb,
+.yt-facade {
   position: relative;
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  text-decoration: none;
   background: var(--border);
+}
+
+.video-title {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--muted);
+  transition: color 0.2s;
+}
+
+.video-card:hover .video-title {
+  color: var(--text);
 }
 
 .video-card img {
@@ -452,8 +512,38 @@ img {
   transition: opacity 0.2s;
 }
 
-.video-card:hover img {
+.video-card:hover img,
+.yt-facade:hover img {
   opacity: 0.6;
+}
+
+/* video dentro le news: miniatura con play sempre visibile, player al click */
+.yt-embed {
+  margin: 0 0 1.4rem;
+}
+
+.yt-facade img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.2s;
+}
+
+.yt-facade .video-play {
+  opacity: 1;
+}
+
+.yt-embed.is-playing {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.yt-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .video-play {
@@ -506,8 +596,32 @@ img {
   margin-bottom: 0;
 }
 
+.news-item-short .news-item-title {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.news-item-excerpt {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 0.6rem;
+}
+
+.news-read-more {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.news-read-more:hover {
+  color: var(--text);
+}
+
 .news-more {
-  margin-top: 1.5rem;
+  margin-top: 2.8rem;
 }
 
 .news-more a {
@@ -629,7 +743,7 @@ img {
   bottom: 1.1rem;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 0.6rem;
+  font-size: 0.68rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
@@ -697,7 +811,7 @@ body.lightbox-open {
 }
 
 .live-action a {
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
@@ -714,7 +828,7 @@ body.lightbox-open {
 }
 
 .sold-out {
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
@@ -727,7 +841,7 @@ body.lightbox-open {
 }
 
 .live-past > summary {
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
@@ -758,6 +872,15 @@ body.lightbox-open {
 
 /* ── CONTATTI ── */
 
+.contact-booking {
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+}
+
+.contact-booking a {
+  color: var(--text);
+}
+
 .contact-icons {
   display: flex;
   gap: 1.8rem;
@@ -787,7 +910,7 @@ footer {
   text-align: center;
   padding: 2.5rem 2rem;
   border-top: 1px solid var(--border);
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   letter-spacing: 0.2em;
   color: var(--muted);
   text-transform: uppercase;
@@ -806,7 +929,7 @@ footer {
 }
 
 .back-link {
-  font-size: 0.65rem;
+  font-size: 0.7rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
@@ -820,7 +943,7 @@ footer {
 }
 
 .page-title {
-  font-size: 0.6rem;
+  font-size: 0.68rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--muted);
@@ -980,15 +1103,9 @@ footer {
   }
 }
 
-@media (max-width: 640px) {
-  :root {
-    --nav-h: 56px;
-  }
-
-  html {
-    font-size: 18px;
-  }
-
+/* menu a hamburger: con 7 voci + lingua la barra orizzontale serve circa
+   1140px, sotto si accavallava al logo (succedeva già tra 641 e ~1040px) */
+@media (max-width: 1140px) {
   #nav {
     padding: 0 1.2rem;
     flex-wrap: wrap;
@@ -1067,6 +1184,16 @@ footer {
     padding: 0;
     border-bottom: none;
   }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-h: 56px;
+  }
+
+  html {
+    font-size: 18px;
+  }
 
   .section {
     padding: 4.5rem 1.4rem;
@@ -1090,7 +1217,7 @@ footer {
 
   .scroll-cue {
     bottom: 1rem;
-    font-size: 0.5rem;
+    font-size: 0.6rem;
   }
 
   .scroll-cue span {

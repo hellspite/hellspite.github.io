@@ -1,0 +1,18 @@
+{{/*
+  Titolo di un video YouTube, letto al momento del build dall'oEmbed pubblico
+  di YouTube. Restituisce "" se non riesce: chi chiama usa un testo generico.
+  Uso: partialCached "yt-title.html" "ID" "ID"
+*/}}
+{{ $id := . }}
+{{ $title := "" }}
+{{ $u := printf "https://www.youtube.com/oembed?format=json&url=%s" (querify "v" $id | printf "https://www.youtube.com/watch?%s" | urlquery) }}
+{{ with try (resources.GetRemote $u) }}
+  {{ with .Err }}
+    {{ warnf "titolo YouTube %s non letto: %s" $id . }}
+  {{ else with .Value }}
+    {{ with try (.Content | transform.Unmarshal) }}
+      {{ with .Value }}{{ $title = .title | default "" }}{{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $title }}

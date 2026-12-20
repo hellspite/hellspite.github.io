@@ -1,0 +1,38 @@
+{{/* sezione Live della home: la posizione la decide layouts/index.html */}}
+<section id="live" class="section">
+  <div class="section-inner reveal">
+    <h2 class="section-title">{{ i18n "nav_live" }}</h2>
+    {{ $today := now.Format "2006-01-02" }}
+    {{ $upcoming := slice }}
+    {{ $past := slice }}
+    {{ range sort site.Data.live.dates "date" }}
+      {{ if ge .date $today }}
+        {{ $upcoming = $upcoming | append . }}
+      {{ else }}
+        {{ $past = $past | append . }}
+      {{ end }}
+    {{ end }}
+
+    {{/* questa divisione e' quella del giorno del build: lo script la rifa' nel
+         browser, cosi' una data passata non resta in programma nemmeno se il
+         sito non viene ricostruito */}}
+    <ul class="live-list" data-live-upcoming{{ if not $upcoming }} hidden{{ end }}>
+      {{ range $upcoming }}
+      {{ partial "live-item.html" (dict "date" . "past" false) }}
+      {{ end }}
+    </ul>
+
+    <p class="no-content" data-live-empty{{ if $upcoming }} hidden{{ end }}>{{ i18n "no_shows" }}</p>
+
+    {{/* le date passate non spariscono: dicono che la band suona davvero */}}
+    <details class="live-past" data-live-archive{{ if not $past }} hidden{{ end }}>
+      <summary>{{ i18n "past_shows" }}</summary>
+      <ul class="live-list live-list-past" data-live-past-list>
+        {{ range sort $past "date" "desc" }}
+        {{ partial "live-item.html" (dict "date" . "past" true) }}
+        {{ end }}
+      </ul>
+    </details>
+  </div>
+</section>
+

@@ -52,6 +52,25 @@
     if (nav && nav.classList.contains('nav-open') && !nav.contains(e.target)) closeMenu();
   });
 
+  /* ── video nelle news: il player YouTube (senza cookie) arriva solo al click ── */
+  document.addEventListener('click', function (e) {
+    var facade = e.target.closest('.yt-facade');
+    if (!facade) return;
+    var box = facade.closest('[data-yt]');
+    if (!box) return;
+    e.preventDefault();
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(box.dataset.yt) + '?autoplay=1&rel=0';
+    frame.title = box.dataset.ytTitle || 'YouTube';
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.innerHTML = '';
+    box.appendChild(frame);
+    box.classList.add('is-playing');
+    frame.focus();
+  });
+
   /* ── lightbox foto ── */
   var cards = Array.prototype.slice.call(
     document.querySelectorAll('.photo-card[data-full]')

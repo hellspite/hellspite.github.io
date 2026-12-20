@@ -1,0 +1,50 @@
+{{/*
+  Dati strutturati per i motori di ricerca (schema.org, JSON-LD): dicono che
+  Hellspite e' un artista musicale e, per ogni data live in programma, che
+  c'e' un evento. Cosi' le date possono comparire direttamente su Google.
+  Solo in home. Le date passate non ci vanno: Google le ignora.
+*/}}
+{{ $sameAs := slice }}
+{{ range slice site.Params.bandcamp site.Params.instagram site.Params.youtube site.Params.spotify site.Params.deezer }}
+  {{ with . }}{{ $sameAs = $sameAs | append . }}{{ end }}
+{{ end }}
+{{ $group := dict
+  "@type" "MusicGroup"
+  "@id" (printf "%s#artist" ("/" | absURL))
+  "name" site.Title
+  "url" ("/" | absLangURL)
+  "description" site.Params.tagline
+  "sameAs" $sameAs
+}}
+{{ with site.Params.email }}{{ $group = merge $group (dict "email" .) }}{{ end }}
+{{ with resources.Get "img/hero.jpg" }}
+  {{ $group = merge $group (dict "image" (.Fill "1200x630 Right jpg q85").Permalink) }}
+{{ end }}
+
+{{ $graph := slice $group }}
+{{ $today := now.Format "2006-01-02" }}
+{{ range sort site.Data.live.dates "date" }}
+  {{ if ge .date $today }}
+    {{ $d := . }}
+    {{ $start := .date }}
+    {{/* "18.00" -> 18:00 */}}
+    {{ with .time }}{{ $start = printf "%sT%s" $start (replace . "." ":") }}{{ end }}
+    {{ $address := dict "@type" "PostalAddress" "addressLocality" .city "addressCountry" "IT" }}
+    {{ with .address }}{{ $address = merge $address (dict "streetAddress" .) }}{{ end }}
+    {{ $event := dict
+      "@type" "MusicEvent"
+      "name" (printf "%s — %s" site.Title .venue)
+      "startDate" $start
+      "eventStatus" "https://schema.org/EventScheduled"
+      "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
+      "location" (dict "@type" "Place" "name" .venue "address" $address)
+      "performer" (dict "@id" (printf "%s#artist" ("/" | absURL)))
+      "url" (printf "%s#live" ("/" | absLangURL))
+    }}
+    {{ with .link }}
+      {{ $event = merge $event (dict "offers" (dict "@type" "Offer" "url" . "availability" (cond (eq $d.sold_out true) "https://schema.org/SoldOut" "https://schema.org/InStock"))) }}
+    {{ end }}
+    {{ $graph = $graph | append $event }}
+  {{ end }}
+{{ end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
