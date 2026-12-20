@@ -1,0 +1,23 @@
+{{/*
+  Miniatura di un video YouTube, scaricata da Hugo al momento del build e
+  pubblicata dal sito in WebP: chi visita non fa richieste a YouTube finché
+  non preme play. Restituisce l'URL dell'immagine; se il download non riesce
+  (es. build offline) ricade sull'URL di YouTube, così il riquadro non resta vuoto.
+  Uso: partialCached "yt-thumb.html" "ID" "ID"
+*/}}
+{{ $id := . }}
+{{ $out := printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" $id }}
+{{ $found := false }}
+{{ range slice "maxresdefault" "hqdefault" }}
+  {{ if not $found }}
+    {{ with try (resources.GetRemote (printf "https://i.ytimg.com/vi/%s/%s.jpg" $id .)) }}
+      {{ with .Err }}
+        {{ warnf "miniatura YouTube %s non scaricata: %s" $id . }}
+      {{ else with .Value }}
+        {{ $out = (.Fill "640x360 Center webp q78").RelPermalink }}
+        {{ $found = true }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $out }}

@@ -1,0 +1,20 @@
+{{/*
+  Sostituisce lo shortcode youtube di Hugo: al posto del player mostra la
+  miniatura (servita dal sito) con il tasto play. Il player vero, dal dominio
+  youtube-nocookie.com, arriva solo al click: niente cookie né richieste a
+  YouTube per chi non guarda il video, e la pagina resta leggera.
+  Uso: {{< youtube ID >}} oppure {{< youtube id="ID" >}}
+*/}}
+{{ $id := .Get "id" | default (.Get 0) }}
+{{ $title := .Get "title" | default (partialCached "yt-title.html" $id $id) }}
+{{ $label := $title | default (i18n "play_video") }}
+<div class="yt-embed" data-yt="{{ $id }}" data-yt-title="{{ $label }}">
+  <a class="yt-facade" href="https://www.youtube.com/watch?v={{ $id }}" target="_blank" rel="noopener noreferrer"
+     aria-label="{{ i18n "play_video" }}{{ with $title }}: {{ . }}{{ end }}">
+    <img src="{{ partialCached "yt-thumb.html" $id $id }}" alt="" width="640" height="360"
+         loading="lazy" decoding="async" referrerpolicy="no-referrer">
+    <span class="video-play" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </span>
+  </a>
+</div>

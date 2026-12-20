@@ -1,0 +1,5 @@
+{{/* true se in data/live.yaml c'e' almeno una data da oggi in poi (giorno del build) */}}
+{{ $today := now.Format "2006-01-02" }}
+{{ $has := false }}
+{{ range site.Data.live.dates }}{{ if ge .date $today }}{{ $has = true }}{{ end }}{{ end }}
+{{ return $has }}

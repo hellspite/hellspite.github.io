@@ -9,13 +9,13 @@ Questo file serve da memoria tra una sessione e l'altra: cosa c'è, come funzion
 - **Hugo** (extended, v0.147.0 in CI), nessun tema esterno: tutto in `layouts/` + `static/css/style.css`.
 - Hosting: **GitHub Pages**, dominio custom `hellspite.com` (`static/CNAME`), `baseURL` fisso in `hugo.toml` con https.
 - Bilingue **IT (default, senza prefisso) / EN (`/en/`)**: contenuti in `content/it` e `content/en`, etichette UI in `i18n/it.toml` e `i18n/en.toml`.
-- Sito one-page: `layouts/index.html` contiene tutte le sezioni nell'ordine **News → Live → Musica → Video → Foto → Contatti**.
+- Sito one-page: `layouts/index.html` contiene tutte le sezioni nell'ordine **News → Live → Musica → Video → Foto → Contatti**. Se non ci sono date in programma, Live scende tra Foto e Contatti (anche nel menu): la regola è in `partials/live-has-upcoming.html`, la sezione in `partials/section-live.html`.
 
 | Cosa | Dove |
 |---|---|
-| Config, link piattaforme, email, Instagram, ID album Bandcamp | `hugo.toml` (`[params]`) |
+| Config, link piattaforme, email, Instagram, YouTube, ID album Bandcamp | `hugo.toml` (`[params]`) |
 | Date live | `data/live.yaml` (campi: date, venue, city, address, time, link, sold_out) |
-| Video YouTube | `data/videos.yaml` (solo ID) |
+| Video YouTube | `data/videos.yaml` (ID, `title` facoltativo: altrimenti Hugo lo legge da YouTube al build) |
 | Foto Instagram (generato in automatico, non editare a mano) | `data/instagram.json` + `assets/img/instagram/` |
 | News | `content/{it,en}/news/*.md` (stesso nome file = traduzione collegata) |
 | Template | `layouts/index.html`, `layouts/_default/baseof.html`, `layouts/news/`, `layouts/partials/` |
@@ -45,8 +45,11 @@ Questo file serve da memoria tra una sessione e l'altra: cosa c'è, come funzion
 
 - **dic 2026** — Revisione generale del sito (elenco di proposte, vedi "Da fare"). Sistemati subito: anteprima social (`og:image` puntava a `/img/hero.jpg`, che non esiste perché l'hero sta in `assets/` ed esce solo in WebP → ora Hugo genera un JPG 1200×630 ritagliato a destra); pagina 404 (`layouts/404.html`, GitHub Pages usa solo `/404.html`, quella IT, che ha anche una riga in inglese); `disableKinds` era finito sotto `[params]` in `hugo.toml` e quindi non funzionava → sitemap e feed di `/tags/` e `/categories/` vuoti.
 
+- **dic 2026 (2)** — Secondo giro della revisione: in home la news più recente è intera e le altre in anteprima con "Leggi tutto"; Live in fondo quando non ci sono date; contatti con riga booking e icone Bandcamp/YouTube (`params.youtube`); titoli dei video; `--muted` schiarito (#8a837c, 5,2:1) ed etichette più grandi; menu a hamburger fino a 1140px (prima la barra si accavallava al logo tra 641 e ~1040px); font EB Garamond ospitato in `static/fonts/` (niente Google Fonts); video YouTube con miniatura servita dal sito e player `youtube-nocookie` solo al click (shortcode `layouts/shortcodes/youtube.html`, partial `yt-thumb.html` / `yt-title.html`: scaricano miniatura e titolo al build con `resources.GetRemote`, e se falliscono il build va avanti lo stesso); JSON-LD `MusicGroup` + `MusicEvent` per le date in programma (`partials/jsonld.html`).
+
 ## Da fare / idee aperte
 
+- [ ] **Link canale YouTube**: `youtube = ""` in `hugo.toml` → l'icona nei contatti non compare finché non c'è.
 - [ ] **Link Spotify e Deezer**: in `hugo.toml` sono vuoti (`spotify = ""`, `deezer = ""`), quindi i pulsanti non compaiono.
 - [ ] **Date live**: tutte le date in `data/live.yaml` sono passate (l'ultima è l'11/09/2026) → aggiungere le prossime quando ci sono.
 - [ ] **Token Instagram**: i token Graph API scadono; se le foto smettono di aggiornarsi, rigenerare il secret `INSTAGRAM_TOKEN`. Il workflow usa l'API `v18.0`, valutare di aggiornarla.
@@ -56,14 +59,6 @@ Questo file serve da memoria tra una sessione e l'altra: cosa c'è, come funzion
 
 ### Proposte della revisione di dic 2026 (da valutare con Emiliano)
 - [ ] **Bio / "Chi sono"**: il sito non dice chi è Hellspite né che musica fa. Sezione breve IT + EN (testo da Emiliano).
-- [ ] **News in home più corte**: ora si vedono per intero (il video del podcast spinge giù tutto). Titolo, data, due righe e link.
-- [ ] **Live vuota in alto**: quando non ci sono date, spostare la sezione più in basso o mostrare solo l'archivio.
-- [ ] **Contatti**: aggiungere icone Bandcamp e YouTube e una riga "per booking scrivi a…".
-- [ ] **Titoli dei video**: in `data/videos.yaml` solo ID → riquadri tutti uguali e aria-label ripetuto. Aggiungere un campo titolo.
-- [ ] **Contrasto e dimensioni**: `--muted` #6b6560 su #0d0d0d fa 3,4:1 (minimo 4,5:1) ed etichette fino a ~11px. Schiarire un po' e ingrandire.
 - [ ] **Alt delle foto**: usare la didascalia Instagram (il workflow può scaricare il campo `caption`).
-- [ ] **Font in locale**: EB Garamond da Google Fonts → ospitarlo nel sito (GDPR + velocità).
-- [ ] **YouTube senza cookie**: `[privacy.youtube] privacyEnhanced = true` per lo shortcode; in più, eventualmente, un "clicca per caricare".
-- [ ] **Dati strutturati**: JSON-LD `MusicGroup` in home ed `Event` per ogni data live.
 - [ ] **Immagine hero piccola**: `hero.jpg` è 850×315; l'anteprima social 1200×630 è ingrandita. Se esiste un originale più grande, sostituirla.
 

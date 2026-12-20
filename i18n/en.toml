@@ -60,3 +60,10 @@ other = "Page not found"
 other = "The page you were looking for doesn't exist, or doesn't anymore."
 [back_home]
 other = "Back to the home page"
+
+[read_more]
+other = "Read more"
+[booking]
+other = "For shows and booking:"
+[play_video]
+other = "Play the video"

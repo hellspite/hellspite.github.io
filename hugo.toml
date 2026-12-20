@@ -30,7 +30,15 @@ disableKinds = ["taxonomy", "term"]
   deezer    = ""   # incolla il link Deezer
   email     = "hellspite@hellspite.com"
   instagram = "https://www.instagram.com/hellspite"
+  youtube   = ""   # link del canale YouTube: se vuoto, l'icona nei contatti non compare
 
+
+# se un giorno si usasse il player YouTube di Hugo, almeno senza cookie.
+# Lo shortcode youtube del sito (layouts/shortcodes/youtube.html) carica gia'
+# il player da youtube-nocookie.com e solo al click
+[privacy]
+  [privacy.youtube]
+    privacyEnhanced = true
 
 [markup]
   [markup.goldmark]
